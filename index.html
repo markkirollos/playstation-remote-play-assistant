@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مساعد PlayStation Remote Play | playstation-remote-play-assistant</title>
+<style>:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2b2a;--mut:#667;--pri:#0f766e;--pri2:#0b5a54;--acc:#e08a1e;--line:#dcd8cc;--bad:#b3261e;--ok:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Kufi Arabic',Tahoma,'Segoe UI',Arial,sans-serif}
+header{background:var(--pri);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:24px}header p{margin:2px 0 0;opacity:.85;font-size:14px}
+main{max-width:1180px;margin:18px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:18px;color:var(--pri2)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:800px){.g2,.g3,.g4{grid-template-columns:1fr}}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:3px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+button{font:inherit;font-size:15px;cursor:pointer;border:0;border-radius:8px;padding:9px 16px;background:var(--pri);color:#fff}
+button:hover{background:var(--pri2)}button.sec{background:#e9e6dc;color:var(--ink)}button.sec:hover{background:#dcd8cc}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+th{background:#eef3f1;color:var(--pri2)}
+td input{padding:4px 6px;font-size:14px}
+.kpi{background:#eef3f1;border-radius:10px;padding:10px 14px}.kpi b{display:block;font-size:22px;color:var(--pri2)}.kpi span{font-size:13px;color:var(--mut)}
+.note{background:#fff6e5;border:1px solid #f0d9a6;border-radius:8px;padding:8px 12px;font-size:14px}
+.warn{color:var(--bad)}.ok{color:var(--ok)}.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#e9e6dc;margin-inline-start:6px}
+.tag.have{background:#d9efe0;color:#1b5e20}.tag.miss{background:#fde2df;color:var(--bad)}.tag.guess{background:#fff0cc;color:#8a5a00}
+footer{max-width:1180px;margin:0 auto 30px;padding:0 16px;color:var(--mut);font-size:13px}
+.ltr{direction:ltr;text-align:left}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0;color:var(--ink);font-size:15px}.chk input{width:auto;margin-top:7px}
+@media print{header,.noprint{display:none!important}body{background:#fff}.card{border:0}}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:#e9e6dc;color:var(--ink)}.tabs button.on{background:var(--pri);color:#fff}
+.prog{height:12px;background:#e9e6dc;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.item{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1px solid transparent}.item input{width:20px;height:20px;margin-top:5px;flex:none}
+.item.next{background:#fff6e5;border-color:#f0d9a6}.item.done label{text-decoration:line-through;color:var(--mut)}.item label{margin:0;color:var(--ink);font-size:16px;cursor:pointer}
+.item small{display:block;color:var(--mut);font-size:13px}
+.no{background:#fde2df;color:var(--bad)}.yes{background:#d9efe0;color:#1b5e20}.mid{background:#fff0cc;color:#8a5a00}
+td.c{text-align:center;font-weight:700}
+.src a{direction:ltr;unicode-bidi:embed}
+</style></head><body>
+<header><h1>مساعد PlayStation Remote Play</h1><p>PS Remote Play Assistant — العب PS5 بتاعك على الكمبيوتر (أو الموبايل) خطوة بخطوة، مع قايمة تتابع فيها وصلت لفين</p></header>
+<main>
+<div class="card"><h2>الأول: بث PS Plus السحابي مش هو Remote Play</h2>
+<div style="overflow:auto"><table><tr><th></th><th>PS Plus Premium: بث سحابي</th><th>Remote Play من جهازك</th></tr>
+<tr><td>اللعبة بتشتغل فين؟</td><td>على سيرفر عند سوني</td><td>على جهاز PS5 أو PS4 اللي في بيتك</td></tr>
+<tr><td>محتاج جهاز PS5؟</td><td>الجهاز اللي بتبث عليه هو PS5 أو PlayStation Portal</td><td>أيوه، لازم يبقى شغال أو في وضع الراحة (rest mode)</td></tr>
+<tr><td>محتاج اشتراك؟</td><td>أيوه، PS Plus Premium</td><td>لا، ببلاش (محتاج حساب PlayStation وجهاز)</td></tr>
+<tr><td>على كمبيوتر ويندوز</td><td class="c no">تطبيق PS Plus على ويندوز بيتقفل في ١٠-١١ ديسمبر 2026</td><td class="c yes">شغال (ويندوز 10 أو 11، وماك)</td></tr>
+<tr><td>على موبايل (أندرويد/آيفون)</td><td class="c no">مش مدعوم من سوني</td><td class="c yes">شغال بتطبيق PS Remote Play</td></tr>
+<tr><td>متاح في مصر؟</td><td class="c no">مصر مش في قايمة سوني لدول البث السحابي</td><td class="c mid">صفحات سوني اللي قريتها ما فيهاش قايمة دول لـ Remote Play، لكن لازم جهاز PS5/PS4</td></tr></table></div>
+<p class="note" style="margin-top:10px"><b>الخلاصة بصراحة:</b> لو معاك PS Plus Premium وعايز "تفتح واجهة PlayStation من الموبايل وتبث ألعاب PS Plus السحابية" فده <b>مش بتدعمه سوني</b> على الموبايل. اللي بتدعمه هو تطبيق <b>PS Remote Play</b> اللي بيعرض شاشة جهاز PS5 بتاعك على الموبايل، وفيها واجهة PlayStation نفسها وتلعب أي لعبة بتدعم Remote Play. وسوني بتقول إنك مش تقدر تستخدم Remote Play وبث PS Plus Premium في نفس الوقت. تطبيق "PlayStation App" التاني ده للأصحاب والمتجر واللقطات، مش للعب.</p></div>
+<div class="card"><h2>اختار جهازك</h2><div class="tabs" id="tabs"></div>
+<p id="pgtxt" style="margin:0 0 4px"></p><div class="prog"><i id="pg"></i></div>
+<div class="bar noprint"><button class="sec" id="reset">ابدأ من الأول (امسح العلامات)</button></div></div>
+<div id="sections"></div>
+<div class="card"><h2>لو حاجة مش شغّالة</h2><label for="sym">إيه اللي بيحصل؟</label><select id="sym"></select><div id="fix" style="margin-top:10px"></div></div>
+<div class="card"><h2>قيود Remote Play (من صفحة سوني)</h2><ul id="lim" style="margin:0"></ul></div>
+<div class="card"><h2>المصادر الرسمية</h2><div class="src" id="srcs"></div></div>
+</main>
+<footer>تعمل بدون إنترنت. المعلومات اتراجعت من صفحات سوني الرسمية يوم <span id="chk"></span>. الخطوات والإعدادات بتتغير مع تحديثات النظام، فلو القايمة على جهازك اختلفت اتبع صفحة سوني. الأداة مش بتثبّت ولا بتشغّل أي لعبة على موبايل، لأن ده مش حقيقي: اللعبة بتشتغل على جهاز PS5 بتاعك. رخصة MIT.</footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function download(name,text,mime,bom){const b=new Blob([(bom?'\uFEFF':'')+text],{type:(mime||'text/plain')+';charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+function copyText(t,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent='تم النسخ ✓';setTimeout(()=>btn.textContent=o,1400)}};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fb())}else fb();
+ function fb(){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();if(ok)done();else if(btn){const o=btn.textContent;btn.textContent='تعذّر النسخ، انسخ يدويًا';setTimeout(()=>btn.textContent=o,2000)}}}
+function readFile(file,cb){const r=new FileReader();r.onload=()=>cb(r.result);r.readAsText(file,'utf-8')}
+
+//CORE-START
+const CHECKED='2026-11-28';
+const SRC=[['Remote Play على الكمبيوتر','https://www.playstation.com/en-us/support/games/playstation-remote-play-on-pc-and-mac/'],['Remote Play على الموبايل','https://www.playstation.com/en-us/support/games/playstation-remote-play-on-mobile-devices/'],['حل مشاكل Remote Play','https://www.playstation.com/en-us/support/games/ps4-remote-play-connection-troubleshooting/'],['صفحة PS Remote Play','https://www.playstation.com/en-us/remote-play/'],['البث السحابي على PS5 و Portal','https://www.playstation.com/en-us/ps5-game-cloud-streaming/'],['إشعار وقف تطبيق PS Plus على ويندوز','https://www.playstation.com/en-ae/support/important-notice/']];
+const DEV={pc:'كمبيوتر ويندوز',mac:'ماك',phone:'موبايل / تابلت'};
+const REQ={pc:[['r1','جهاز PS5 (أو PS4) محدّث لآخر نسخة نظام','من Settings > System > System Software'],['r2','حساب PlayStation: نفس الحساب على الجهاز وعلى الكمبيوتر',''],['r3','ويندوز 10 (64 بت) أو 11، ومعالج Intel Core الجيل السابع أو أحدث، ورام ٢GB+، ومساحة ١٠٠MB، وشاشة 1024×768 أو أكبر','سوني بتطلب كمان كارت صوت ومنفذ USB'],['r4','نت سرعته ٥ ميجابت تحميل ورفع على الأقل، والأفضل ١٥ ميجابت أو أكتر','من الجهتين: عند الجهاز وعند الكمبيوتر'],['r5','كنترول DualSense أو DualSense Edge أو DUALSHOCK 4 + كابل USB','سوني بتقول توصّله بالكابل على الكمبيوتر']],
+ mac:[['r1','جهاز PS5 (أو PS4) محدّث لآخر نسخة نظام',''],['r2','حساب PlayStation: نفس الحساب على الجهاز وعلى الماك',''],['r3','ماك بنظام macOS من Big Sur لحد Tahoe، ورام ٢GB+، ومساحة ٤٠MB',''],['r4','نت سرعته ٥ ميجابت تحميل ورفع على الأقل، والأفضل ١٥ أو أكتر',''],['r5','كنترول DualSense أو DualSense Edge أو DUALSHOCK 4 + كابل USB','']],
+ phone:[['r1','جهاز PS5 (أو PS4) محدّث لآخر نسخة نظام',''],['r2','حساب PlayStation: نفس الحساب على الجهاز وعلى الموبايل',''],['r3','موبايل أو تابلت أندرويد، أو آيفون أو آيباد','المتطلبات الدقيقة للنظام في Google Play أو App Store'],['r4','نت سرعته ٥ ميجابت تحميل ورفع على الأقل، والأفضل ١٥ أو أكتر','Remote Play بيستهلك داتا أكتر بكتير من أي فيديو، فخلّي بالك من باقة الموبايل'],['r5','(اختياري) كنترول DualSense أو DUALSHOCK 4 لو جهازك بيدعمه','لو مفيش كنترول، سوني بتديك أزرار على الشاشة']]};
+const CON=[['c1','على PS5: Settings > System > Remote Play، وفعّل Enable Remote Play','ممكن تظبطه لكل مستخدم لوحده'],['c2','علشان تشغّل الجهاز من بعيد وهو في وضع الراحة: Settings > System > Power Saving > Features Available in Rest Mode','وفعّل: Stay Connected to the Internet و Enable Turning on PS5 from Network'],['c3','(اختياري) علشان تخفي رسالة "Remote Play connected": Settings > System > Remote Play > Hide Remote Play Connection Status',''],['c4','سيب الجهاز شغّال أو في وضع الراحة، ومتصل بالنت','لو مفصول تماما مش هيتلاقي']];
+const NET=[['n1','اختبر النت على PS5: Settings > Network > Connection Status > Test Internet Connection','سوني بتقول الحد الأدنى ٥ ميجابت رفع وتحميل'],['n2','لو تقدر، وصّل PS5 بكابل Ethernet بالراوتر','الواي فاي الضعيف أكبر سبب للتقطيع'],['n3','على الكمبيوتر أو الموبايل استخدم واي فاي 5GHz قريب من الراوتر',''],['n4','اقفل التحميلات والفيديوهات على باقي الأجهزة وقت اللعب','']];
+const APP={pc:[['a1','نزّل تطبيق PS Remote Play من صفحة سوني الرسمية (الرابط تحت) وشغّل ملف التثبيت واتبع الشاشات',''],['a2','وصّل الكنترول بكابل USB',''],['a3','افتح PS Remote Play ودوس Sign In وادخل بنفس حساب الجهاز',''],['a4','دوس Settings لو عايز تظبط الدقة ومعدل الفريمات',''],['a5','اختار PS5 (أو PS4). التطبيق بيدوّر على جهازك ويتصل لوحده','لو في أكتر من جهاز، اختار اللي عايزه'],['a6','شاشة PS5 هتظهر على الكمبيوتر: ده واجهة PlayStation نفسها. افتح اللعبة واللعب',''],['a7','جرّب الأول وإنت جنب الجهاز في البيت قبل ما تحاول من بره','سوني بتنصح بكده: الاتصال ممكن ما يلاقيش جهازك لو بقالك فترة ما دخلتش']],
+ mac:[['a1','نزّل تطبيق PS Remote Play للماك من صفحة سوني الرسمية وثبّته',''],['a2','وصّل الكنترول بكابل USB',''],['a3','افتح PS Remote Play ودوس Sign In وادخل بنفس حساب الجهاز',''],['a4','اختار PS5 (أو PS4) وانتظر الاتصال',''],['a5','العب من واجهة PlayStation اللي ظهرت على الماك',''],['a6','جرّب الأول من البيت قبل ما تحاول من بره','']],
+ phone:[['a1','نزّل PS Remote Play من Google Play أو App Store (ده تطبيق لوحده، مش تطبيق PlayStation App)',''],['a2','افتحه ودوس Sign In وادخل بنفس حساب الجهاز',''],['a3','اختار PS5 (أو PS4). هيتصل لوحده','لو في أكتر من جهاز، اختار اللي عايزه'],['a4','لو هتستخدم داتا الموبايل: Settings (فوق يمين) > Mobile Data > Use Mobile Data > OK','ممكن شركتك ما تسمحش، وده بيستهلك باقة كبيرة'],['a5','شاشة PS5 هتظهر على الموبايل: ده واجهة PlayStation نفسها. افتح اللعبة',''],['a6','لو دوست على الشاشة هتظهر أزرار الكنترول. علامة (...) بتخفي أو بتظهر اللوحة',''],['a7','جرّب الأول من البيت قبل ما تحاول من بره','']]};
+const PAIR=[['p1','لو الاتصال التلقائي مش اشتغل (كمبيوتر/ماك): على PS5 افتح Settings > System > Remote Play > Pair Device وهيظهر رقم',''],['p2','افتح التطبيق وادخل الرقم. لازم الجهاز والكمبيوتر على نفس الشبكة','']];
+const SYM=[['مش قادر أسجّل دخول في التطبيق',['افتح صفحة حالة PlayStation (status) وتأكد مفيش أعطال، وبعدين جرّب تاني.','اتأكد إن الجهاز متصل بالنت.','اقفل التطبيق وافتحه من جديد.','أعد تشغيل الجهاز (الكمبيوتر أو الموبايل) وجرّب.','لو ينفع، امسح التطبيق ونزّله تاني.']],
+ ['التطبيق مش لاقي الـ PS5 أو مش بيبدأ',['اتأكد إنك داخل بنفس الحساب على الجهاز والتطبيق.','اتأكد إن Remote Play متفعّل على PS5.','افحص النت على الجهاز وعلى الـ PS5.','لو عندك برنامج حماية (antivirus) على الكمبيوتر، اتأكد إنه مش بيحجب التطبيق.','اعمل تسجيل خروج من التطبيق ودخول تاني، وبعدين أعد فتحه. لو لسه، امسحه ونزّله من جديد.','ألغِ تفعيل جهاز PlayStation وفعّله من جديد (من إعدادات الحساب على الجهاز).','على الكمبيوتر/الماك: جرّب الربط اليدوي بالرقم (Pair Device).']],
+ ['الكنترول مش بيتوصّل',['اتأكد إن جهازك بيدعم الكنترول اللي معاك (صفحات توافق DualSense/DUALSHOCK 4 عند سوني).','أعد تشغيل جهازك وجرّب.','اعمل Reset للكنترول.','على الكمبيوتر/الماك جرّب كابل USB تاني.']],
+ ['الصورة بتقطّع أو الصوت متأخر',['اختبر النت على PS5 (Test Internet Connection) وتأكد من ٥ ميجابت على الأقل، والأفضل ١٥.','وصّل PS5 بكابل والكمبيوتر بواي فاي 5GHz قريب من الراوتر.','قلّل الدقة ومعدل الفريمات من Settings في التطبيق.','اقفل أي تحميل أو بث على الشبكة.']],
+ ['عايز ألعب من بره البيت',['الأول اتأكد إنه بيشتغل وإنت قريب من الجهاز.','سيب PS5 شغّال أو في وضع الراحة مع تفعيل Stay Connected to the Internet و Enable Turning on PS5 from Network.','لو من الموبايل: فعّل Mobile Data من إعدادات التطبيق (حسب شركتك وحالة الشبكة).','خلّي بالك من الباقة: Remote Play بيستهلك داتا كتير.']]];
+const LIM=['بعض الألعاب مش بتدعم Remote Play، والألعاب اللي بتحتاج PlayStation VR أو VR2 أو PlayStation Camera مش متوافقة.','وإنت بتستخدم Remote Play مش هينفع تستخدم في نفس الوقت: Share Play، وبث ألعاب PlayStation Plus Premium، وتشغيل Blu-ray أو DVD، ووضع VR، وتشغيل الموسيقى، وخدمات الفيديو.','لما تستخدم كنترول لاسلكي مع Remote Play ممكن بعض مميزاته تتحدد.','حسب اللعبة، ممكن بعض الصور ما تظهرش أثناء Remote Play.'];
+function sectionsFor(dev){const S=[['١) المتطلبات',REQ[dev]],['٢) تجهيز جهاز PS5',CON],['٣) النت',NET],['٤) التطبيق والاتصال',APP[dev]]];if(dev!=='phone')S.push(['٥) الربط اليدوي (لو لزم)',PAIR]);return S}
+function ids(dev){return sectionsFor(dev).flatMap(s=>s[1].map(i=>dev+':'+i[0]))}
+function progress(dev,done){const all=ids(dev);const n=all.filter(i=>done[i]).length;return{n,total:all.length,pct:Math.round(100*n/all.length),next:all.find(i=>!done[i])||null}}
+//CORE-END
+const LT=t=>esc(t).replace(/([A-Za-z](?:[A-Za-z0-9 \-\.]*[A-Za-z0-9])?(?: &gt; [A-Za-z0-9](?:[A-Za-z0-9 \-\.]*[A-Za-z0-9])?)+)/g,'<bdi dir="ltr">$1</bdi>');
+let dev='pc',done={};
+try{const sv=JSON.parse(localStorage.getItem('rp-done')||'{}');if(sv&&typeof sv==='object'&&!Array.isArray(sv))done=sv}catch(e){}
+function save(){try{localStorage.setItem('rp-done',JSON.stringify(done))}catch(e){}}
+function render(){
+ $('#tabs').innerHTML=Object.keys(DEV).map(k=>'<button class="'+(k===dev?'on':'')+'" data-d="'+k+'">'+DEV[k]+'</button>').join('');
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{dev=b.dataset.d;render()});
+ const p=progress(dev,done);$('#pg').style.width=p.pct+'%';$('#pgtxt').textContent=p.n+' من '+p.total+' خطوة خلصت ('+p.pct+'%)'+(p.next?'':' — خلصت كل الخطوات، ابدأ العب');
+ $('#sections').innerHTML=sectionsFor(dev).map(s=>{const sd=s[1].filter(i=>done[dev+':'+i[0]]).length;return '<div class="card"><h2>'+s[0]+' <span class="tag">'+sd+'/'+s[1].length+'</span></h2>'+s[1].map(i=>{const id=dev+':'+i[0];return '<div class="item'+(done[id]?' done':'')+(p.next===id?' next':'')+'"><input type="checkbox" id="'+id+'" '+(done[id]?'checked':'')+'><label for="'+id+'">'+LT(i[1])+(i[2]?'<small>'+LT(i[2])+'</small>':'')+'</label></div>'}).join('')+'</div>'}).join('');
+ document.querySelectorAll('#sections input').forEach(x=>x.onchange=()=>{done[x.id]=x.checked;save();render()})}
+$('#reset').onclick=()=>{ids(dev).forEach(i=>delete done[i]);save();render()};
+$('#sym').innerHTML=SYM.map((s,i)=>'<option value="'+i+'">'+esc(s[0])+'</option>').join('');
+function fix(){$('#fix').innerHTML='<ol>'+SYM[+$('#sym').value][1].map(x=>'<li>'+LT(x)+'</li>').join('')+'</ol>'}
+$('#sym').onchange=fix;fix();
+$('#lim').innerHTML=LIM.map(x=>'<li>'+esc(x)+'</li>').join('');
+$('#srcs').innerHTML=SRC.map(s=>esc(s[0])+': <a href="'+s[1]+'" target="_blank" rel="noopener">'+s[1]+'</a>').join('<br>');
+$('#chk').textContent=CHECKED;
+if(location.hash==='#demo'||location.hash==='#loaded'){['r1','r2','r3','r4','r5','c1','c2'].forEach(i=>done['pc:'+i]=true)}
+if(location.hash==='#empty')done={};
+render();
+</script></body></html>
